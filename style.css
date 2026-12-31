@@ -1,0 +1,510 @@
+
+/* =================================
+   MARNUS — MARS × VENUS
+   A DIGITAL LOVE EDITION
+================================= */
+
+/* FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* COLOUR PALETTE */
+:root {
+    --black: #090909;
+    --dark-grey: #171717;
+    --grey: #777777;
+    --white: #f3f1ed;
+    --red: #a71929;
+}
+
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    padding: 35px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* SUBTLE EDITORIAL TEXTURE */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    z-index: 5;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #444;
+    position: relative;
+}
+
+.logo,
+.year {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.year {
+    color: var(--grey);
+}
+
+
+/* MAIN SECTION */
+.opening {
+    max-width: 1000px;
+    width: 100%;
+    margin: 110px auto;
+    position: relative;
+}
+
+
+/* SMALL EDITORIAL LABEL */
+.eyebrow {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+
+/* MAIN HEADLINE */
+h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(65px, 10vw, 135px);
+    font-weight: 400;
+    line-height: 0.91;
+    letter-spacing: -5px;
+    text-transform: uppercase;
+    max-width: 1000px;
+}
+
+h1 span {
+    color: var(--red);
+    font-style: italic;
+    text-transform: none;
+}
+
+
+/* INTRODUCTION */
+.intro {
+    color: #a5a5a5;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+    max-width: 330px;
+    margin-top: 35px;
+}
+
+
+/* GIFT BUTTON */
+button {
+    margin-top: 38px;
+    padding: 17px 30px;
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* SIGNATURE */
+.signature {
+    margin-top: 55px;
+    color: var(--grey);
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 17px;
+}
+
+
+/* FOOTER */
+footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* MARS × VENUS EDITORIAL DETAIL */
+header::after {
+    content: "MARS / SCORPION     ×     VENUS / SPIDER";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 55px;
+    color: var(--red);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 650px) {
+
+    body {
+        padding: 25px 6%;
+    }
+
+    .opening {
+        margin: 100px auto;
+    }
+
+    h1 {
+        font-size: clamp(52px, 13vw, 85px);
+        letter-spacing: -3px;
+    }
+
+    header::after {
+        font-size: 7px;
+        letter-spacing: 1px;
+        top: 50px;
+    }
+
+    footer {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+/* NOTE COLLECTION */
+
+.note-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.note-list button {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid #444;
+    text-align: left;
+    margin: 0;
+    width: 100%;
+    max-width: 480px;
+}
+
+.note-list button:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.revealed-note {
+    margin-top: 40px;
+    padding: 35px;
+    border: 1px solid #555;
+    border-left: 3px solid var(--red);
+    max-width: 600px;
+    background: #111;
+}
+
+.revealed-note > p:not(.eyebrow):not(.signature) {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 24px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+/* THE FINAL REVEAL */
+
+.finale {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: appear 1.5s ease forwards;
+}
+
+.final-small {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #888;
+    margin-top: 65px;
+}
+
+.final-message {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(75px, 13vw, 155px);
+    line-height: 0.95;
+    margin: 35px 0;
+    letter-spacing: -5px;
+}
+
+.final-message span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.final-signature {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #aaa;
+    margin-top: 25px;
+}
+
+.final-symbols {
+    margin-top: 100px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    width: 220px;
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   MARNUS — THE LOVE JAR
+=================================== */
+
+.jar-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 55px;
+    padding: 35px 0;
+}
+
+.jar-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: #8e1425;
+    filter: blur(100px);
+    opacity: 0.22;
+    border-radius: 50%;
+    animation: jarGlow 4s ease-in-out infinite alternate;
+}
+
+.jar {
+    position: relative;
+    width: 170px;
+    height: 220px;
+    cursor: pointer;
+    z-index: 1;
+    animation: jarFloat 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.jar:hover {
+    transform: scale(1.07);
+}
+
+.jar-lid {
+    position: absolute;
+    top: 0;
+    left: 40px;
+    width: 90px;
+    height: 20px;
+    background: linear-gradient(90deg, #555, #bbb, #444);
+    border: 1px solid #888;
+    border-radius: 5px;
+}
+
+.jar-neck {
+    position: absolute;
+    top: 18px;
+    left: 48px;
+    width: 74px;
+    height: 28px;
+    background: rgba(180, 180, 180, 0.12);
+    border: 1px solid #888;
+    border-bottom: none;
+}
+
+.jar-body {
+    position: absolute;
+    top: 42px;
+    width: 170px;
+    height: 170px;
+    border: 2px solid rgba(220, 220, 220, 0.65);
+    border-radius: 32px 32px 48px 48px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.15),
+        rgba(120,120,120,0.04),
+        rgba(160,20,35,0.12)
+    );
+    backdrop-filter: blur(5px);
+    box-shadow:
+        inset 0 0 25px rgba(255,255,255,0.06),
+        0 0 30px rgba(150,20,35,0.15);
+    overflow: hidden;
+}
+
+.jar-label {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bodoni Moda', serif;
+    color: #f3f1ed;
+    font-size: 17px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.floating-note {
+    position: absolute;
+    width: 22px;
+    height: 13px;
+    background: #eee9df;
+    border: 1px solid #a71929;
+    opacity: 0.8;
+    animation: noteFloat 3s ease-in-out infinite;
+}
+
+.note-one {
+    top: 25px;
+    left: 25px;
+    transform: rotate(-20deg);
+}
+
+.note-two {
+    top: 35px;
+    right: 22px;
+    transform: rotate(18deg);
+    animation-delay: 0.6s;
+}
+
+.note-three {
+    bottom: 25px;
+    left: 25px;
+    transform: rotate(15deg);
+    animation-delay: 1s;
+}
+
+.note-four {
+    bottom: 30px;
+    right: 22px;
+    transform: rotate(-15deg);
+    animation-delay: 1.5s;
+}
+
+.jar-instruction {
+    position: relative;
+    z-index: 1;
+    margin-top: 35px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+
+/* REVEALED LOVE NOTE */
+
+.love-note-card {
+    max-width: 600px;
+    margin-top: 45px;
+    padding: 35px;
+    background: #151515;
+    border: 1px solid #555;
+    border-left: 3px solid var(--red);
+    animation: appear 0.7s ease forwards;
+}
+
+.love-note-message {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 25px;
+    line-height: 1.7;
+    margin: 25px 0;
+    color: var(--white);
+}
+
+
+/* ANIMATIONS */
+
+@keyframes jarFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes noteFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -8px;
+    }
+}
+
+@keyframes jarGlow {
+    from {
+        opacity: 0.12;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 0.3;
+        transform: scale(1.15);
+    }
+}
